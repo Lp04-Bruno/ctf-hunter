@@ -15,7 +15,7 @@ jobs:
   build:
     name: Build and validate RC1
     if: github.ref == 'refs/heads/hotfix/0.1.1'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 210
     permissions:
       contents: read
@@ -92,7 +92,7 @@ jobs:
   stage-draft:
     name: Stage protected draft prerelease
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     environment: release-candidate
     permissions:
