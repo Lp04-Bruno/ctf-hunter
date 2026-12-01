@@ -14,7 +14,7 @@ concurrency:
 jobs:
   validate-source:
     name: Validate immutable release source
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: read
@@ -34,7 +34,7 @@ jobs:
   build:
     name: Build and attest release bytes
     needs: validate-source
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 180
     permissions:
       contents: read
@@ -118,7 +118,7 @@ jobs:
   sign-and-draft:
     name: Sign and stage GitHub draft
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     environment: release-signing
     permissions:

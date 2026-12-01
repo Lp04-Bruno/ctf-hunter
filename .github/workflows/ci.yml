@@ -17,7 +17,7 @@ concurrency:
 jobs:
   policy:
     name: Policy and change scope
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     outputs:
       run_native: ${{ steps.scope.outputs.run_native }}
@@ -52,7 +52,7 @@ jobs:
     name: Source and native release gates
     needs: policy
     if: needs.policy.outputs.run_native == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 90
     steps:
       - name: Check out reviewed source

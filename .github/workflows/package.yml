@@ -19,7 +19,7 @@ concurrency:
 jobs:
   package:
     name: Reproducible Debian package
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 180
     steps:
       - name: Check out reviewed source
